@@ -1,0 +1,94 @@
+# Builds the program for each system and publishes a release, when a
+# version tag is pushed (v0.1.0; v0.2.0-rc.1 is a test release). The tag
+# must be the version in Cargo.toml.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          # The oldest Ubuntu there is: its glibc runs on newer systems.
+          - { os: ubuntu-22.04, name: linux-x64 }
+          - { os: windows-latest, name: windows-x64 }
+          - { os: macos-latest, name: macos }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    env:
+      NAME: ${{ matrix.name }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Version from the tag
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          [[ $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "::error::not a version tag: $GITHUB_REF_NAME"; exit 1; }
+          [ "$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)" = "$version" ] || { echo "::error::Cargo.toml has another version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          mkdir -p dist
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - run: cargo test --locked
+      - name: Linux
+        if: runner.os == 'Linux'
+        run: |
+          cargo build --release --locked
+          dir=Paritas-Installer-$VERSION-linux-x64
+          mkdir "$dir" && cp target/release/paritas-installer LICENSE "$dir/"
+          tar -czf "dist/$dir.tar.gz" "$dir"
+      - name: Windows
+        if: runner.os == 'Windows'
+        env:
+          # Nothing to install first: Microsoft's runtime is inside.
+          RUSTFLAGS: -C target-feature=+crt-static
+        run: |
+          cargo build --release --locked
+          cp target/release/paritas-installer.exe "dist/Paritas-Installer-$VERSION-windows-x64.exe"
+      - name: macOS
+        if: runner.os == 'macOS'
+        run: bash tools/macos-app.sh "$VERSION" dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.name }}
+          path: dist/*
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: dist
+          pattern: dist-*
+          merge-multiple: true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum * > SHA256SUMS
+          cat SHA256SUMS
+          version=${GITHUB_REF_NAME#v}
+          args=(--repo "$GITHUB_REPOSITORY" --title "Paritas Installer $version" --generate-notes --verify-tag)
+          case $version in *-*) args+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" "${args[@]}" *
