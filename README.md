@@ -1,4 +1,9 @@
-# Paritas Installer
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo-light.svg" alt="Paritas Installer" height="64">
+  </picture>
+</h1>
 
 Makes the USB drive a [Paritas OS](https://github.com/ParitasStorage/ParitasOS)
 server starts from, on Windows, Linux and macOS. One file, nothing to install.

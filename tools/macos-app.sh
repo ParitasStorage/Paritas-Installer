@@ -26,7 +26,10 @@ icons=$work/icon.iconset
 double=@2x
 mkdir "$icons"
 for s in 16 32 128 256 512; do
-  sips -z $s $s assets/icon.png --out "$icons/icon_${s}x$s.png" > /dev/null
+  # There is a simpler drawing for the smallest.
+  from=assets/icon.png
+  if [ $s -le 32 ]; then from=assets/icon-32.png; fi
+  sips -z $s $s $from --out "$icons/icon_${s}x$s.png" > /dev/null
   sips -z $((s * 2)) $((s * 2)) assets/icon.png --out "$icons/icon_${s}x$s$double.png" > /dev/null
 done
 iconutil -c icns -o "$app/Contents/Resources/icon.icns" "$icons"

@@ -62,6 +62,9 @@ backup from the array at its first start.
   `PARITAS_SHOTS=<folder> PARITAS_AUTO='<zip>|<drive>|<its size in bytes>'
   cargo run --features shots` makes a Fresh Install of it through the window
   and the administrator's prompt, and **erases it**.
+- The icon, the logos in `docs/brand/` and the pictures in `assets/` are
+  drawn by `brand/make.py` in ParitasOS: change them there. The window draws
+  the mark itself (`logo` in `src/ui.rs`), after `assets/icon.svg`.
 
 ## Releases
 

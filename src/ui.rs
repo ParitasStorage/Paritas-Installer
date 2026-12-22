@@ -910,7 +910,8 @@ fn background(ui: &Ui, area: Rect) {
     ui.painter().add(Shape::mesh(mesh));
 }
 
-/// The project's mark: three bars, the parity one in amber.
+/// The program's mark, as in `assets/icon.svg`: the project's three bars,
+/// the parity one in amber, and a ribbon with a download arrow.
 fn logo(ui: &Ui, center: Pos2, side: f32) {
     let u = side / 32.0;
     let at = center - Vec2::splat(side / 2.0);
@@ -919,13 +920,29 @@ fn logo(ui: &Ui, center: Pos2, side: f32) {
         7.0 * u,
         Color32::from_rgb(0x2c, 0x50, 0x80),
     );
-    for (y, c) in [(7.0, PALE), (14.0, PALE), (21.0, AMBER)] {
+    for (y, wide, c) in [(7.0, 11.0, PALE), (14.0, 18.0, PALE), (21.0, 18.0, AMBER)] {
         ui.painter().rect_filled(
-            Rect::from_min_size(at + vec2(7.0, y) * u, vec2(18.0, 4.0) * u),
+            Rect::from_min_size(at + vec2(7.0, y) * u, vec2(wide, 4.0) * u),
             1.5 * u,
             c,
         );
     }
+    let shape = |points: &[(f32, f32)], c: Color32| {
+        let points = points.iter().map(|(x, y)| at + vec2(*x, *y) * u).collect();
+        ui.painter()
+            .add(Shape::convex_polygon(points, c, Stroke::NONE));
+    };
+    // The ribbon's corner is the mark's own.
+    let mut ribbon = vec![(20.0, 0.0)];
+    ribbon.extend((0..=12).map(|i| {
+        let a = f32::from(i as u8) / 12.0 * std::f32::consts::FRAC_PI_2;
+        (25.0 + 7.0 * a.sin(), 7.0 - 7.0 * a.cos())
+    }));
+    ribbon.extend([(32.0, 9.0), (26.0, 12.6), (20.0, 9.0)]);
+    shape(&ribbon, AMBER);
+    let ink = Color32::from_rgb(0x1f, 0x3a, 0x5f);
+    shape(&[(25.0, 2.5), (27.0, 2.5), (27.0, 6.2), (25.0, 6.2)], ink);
+    shape(&[(22.7, 6.0), (29.3, 6.0), (26.0, 9.4)], ink);
 }
 
 fn focus_ring(ui: &Ui, r: &egui::Response, rect: Rect, colour: Color32) {
