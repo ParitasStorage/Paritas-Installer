@@ -12,21 +12,30 @@ First pass 2026-12-21.
 
 It is published with Paritas OS 1.0.0, when the repositories become public.
 
-**Before 1.0.0:** *No real drive was written yet*, then *The
-release workflow has not run*.
+**Before 1.0.0:** *Microsoft Defender quarantined a test build*, *A real
+drive was written on Windows only*, then *The release workflow has not run*.
 
 **Soon after:** *The programs are not signed*, *A drive is not checked in
 CI*, *No update of a drive that keeps its settings*.
 
 ## Entries
 
-- **No real drive was written yet** (added 2026-12-21). What it writes was
-  checked in image files, by `fsck.fat` and `sfdisk` and by starting
-  virtual machines from them, and drives are listed on Windows and Linux.
-  But opening a real one, the system's question for an administrator,
-  taking the drive from Explorer or a file manager, and cancelling half way
-  were not tried on any system; on macOS nothing but the build and the
-  tests was.
+- **Microsoft Defender quarantined a test build** (2026-12-22), as
+  `Behavior:Win32/Persistence.A!ml`, just as it finished writing a real
+  drive. The drive was complete. The program installs nothing that starts by
+  itself (no registry entries, tasks or services); which of its actions was
+  taken for that is not known. It was a `shots` build, unsigned, which
+  worked the window by itself; a build as released passed a scan of its
+  file, but has not written a drive with Defender watching, so people may
+  meet this too. To do: write a drive with a released build, report a wrong
+  detection to Microsoft, and sign the program. Never tell people to turn
+  their antivirus off.
+- **A real drive was written on Windows only** (2026-12-22): a 32 GB USB
+  stick, with the administrator's prompt, taken from Explorer, written and
+  read back in under four minutes; then read on Linux, where
+  its file system was clean and every file matched the signed list. Not
+  tried: a real drive on Linux and macOS, cancelling half way, a drive with
+  a file open on it, and a memory card.
 - **The release workflow has not run** (added 2026-12-21): the programs it
   packs, the macOS app among them, were not downloaded and started.
 - **It needs ParitasOS to be public**, which it will be with 1.0.0. It reads that repository's releases

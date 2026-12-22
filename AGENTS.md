@@ -58,7 +58,10 @@ backup from the array at its first start.
   gives the hashes for a job's `password`.
 - Update `DEPENDENCIES.md` with `python3 tools/deps/update-deps.py` after
   any change to `Cargo.toml` or `Cargo.lock`.
-- Never test on a real drive that was not set aside for it.
+- On a real drive set aside for it, and never another:
+  `PARITAS_SHOTS=<folder> PARITAS_AUTO='<zip>|<drive>|<its size in bytes>'
+  cargo run --features shots` makes a Fresh Install of it through the window
+  and the administrator's prompt, and **erases it**.
 
 ## Releases
 

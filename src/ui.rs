@@ -1304,10 +1304,83 @@ mod shots {
         }
     }
 
+    /// With `PARITAS_AUTO` (a release's zip, a drive as it is named and its
+    /// size, separated by `|`): makes a Fresh Install of it as someone at
+    /// the window would, and saves how each stage looks in `PARITAS_SHOTS`.
+    /// It erases that drive: for one set aside for tests.
+    fn auto(app: &mut App, ctx: &egui::Context, s: &mut Shots, what: &str) {
+        ctx.request_repaint_after(Duration::from_millis(100));
+        s.wait += 1;
+        let parts: Vec<&str> = what.split('|').collect();
+        let [zip, path, bytes] = parts[..] else {
+            panic!("PARITAS_AUTO: zip|drive|bytes");
+        };
+        let drive = app.drives.as_ref().ok().and_then(|all| {
+            let same = |d: &&Info| d.path == path && d.bytes.to_string() == bytes;
+            all.iter().find(same).cloned()
+        });
+        if s.at == 0 && drive.is_some() {
+            app.mode = Some(Mode::Fresh);
+            app.drive = drive;
+            app.password = "a test password".into();
+            app.again = app.password.clone();
+            app.version = release::open(std::path::Path::new(zip))
+                .map(|o| Version::File {
+                    path: zip.into(),
+                    version: o.version,
+                })
+                .map_err(|e| println!("{e}"))
+                .ok();
+            app.start(ctx);
+            (s.at, s.wait) = (1, 0);
+        }
+        let stage = match &app.work {
+            Some(Work::Writing { last, .. }) => format!("{last:?}"),
+            Some(Work::Done) => "Done".into(),
+            Some(Work::Failed(e)) => format!("Failed: {e}"),
+            _ => String::new(),
+        };
+        let ended = stage == "Done" || stage.starts_with("Failed");
+        if s.at == 1 && (s.wait.is_multiple_of(50) || ended) {
+            println!("{stage}");
+            ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
+            if ended {
+                (s.at, s.wait) = (2, 0);
+            }
+        }
+        if let Some(image) = shot(ctx) {
+            save(&image, &s.folder.join(format!("auto-{}.ppm", s.at)));
+        }
+        if s.at == 2 && s.wait > 30 {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+    }
+
+    fn shot(ctx: &egui::Context) -> Option<Arc<egui::ColorImage>> {
+        ctx.input(|i| {
+            i.events.iter().find_map(|e| match e {
+                egui::Event::Screenshot { image, .. } => Some(image.clone()),
+                _ => None,
+            })
+        })
+    }
+
+    fn save(image: &egui::ColorImage, to: &std::path::Path) {
+        let [w, h] = image.size;
+        let mut out = format!("P6 {w} {h} 255\n").into_bytes();
+        out.extend(image.pixels.iter().flat_map(|p| [p.r(), p.g(), p.b()]));
+        let _ = std::fs::write(to, out);
+    }
+
     pub fn step(app: &mut App, ctx: &egui::Context) {
         let Some(mut s) = app.shots.take() else {
             return;
         };
+        if let Ok(what) = std::env::var("PARITAS_AUTO") {
+            auto(app, ctx, &mut s, &what);
+            app.shots = Some(s);
+            return;
+        }
         ctx.request_repaint();
         let stick = |name: &str, bytes, at: &str| Info {
             path: format!("shot-{name}"),
@@ -1398,17 +1471,8 @@ mod shots {
         if s.wait == 60 {
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
         }
-        let shot = ctx.input(|i| {
-            i.events.iter().find_map(|e| match e {
-                egui::Event::Screenshot { image, .. } => Some(image.clone()),
-                _ => None,
-            })
-        });
-        if let Some(image) = shot {
-            let [w, h] = image.size;
-            let mut out = format!("P6 {w} {h} 255\n").into_bytes();
-            out.extend(image.pixels.iter().flat_map(|p| [p.r(), p.g(), p.b()]));
-            let _ = std::fs::write(s.folder.join(format!("{}.ppm", all[s.at].0)), out);
+        if let Some(image) = shot(ctx) {
+            save(&image, &s.folder.join(format!("{}.ppm", all[s.at].0)));
             s.at += 1;
             s.wait = 0;
             if s.at == all.len() {
