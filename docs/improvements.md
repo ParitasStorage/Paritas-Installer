@@ -25,11 +25,10 @@ CI*, *No update of a drive that keeps its settings*.
   drive. The drive was complete. The program installs nothing that starts by
   itself (no registry entries, tasks or services); which of its actions was
   taken for that is not known. It was a `shots` build, unsigned, which
-  worked the window by itself; a build as released passed a scan of its
-  file, but has not written a drive with Defender watching, so people may
-  meet this too. To do: write a drive with a released build, report a wrong
-  detection to Microsoft, and sign the program. Never tell people to turn
-  their antivirus off.
+  worked the window by itself; a build as released wrote the same drive
+  the same day without a detection. That is one run on one computer, so
+  watch the first release candidate, and sign the program (*The programs are
+  not signed*). Never tell people to turn their antivirus off.
 - **A real drive was written on Windows only** (2026-12-22): a 32 GB USB
   stick, with the administrator's prompt, taken from Explorer, written and
   read back in under four minutes; then read on Linux, where
