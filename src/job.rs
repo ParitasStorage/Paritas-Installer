@@ -44,6 +44,46 @@ pub struct Job {
     pub hostname: String,
     pub timezone: String,
     pub ssh_key: String,
+    /// For a new server: its password.
+    #[serde(default)]
+    pub password: Option<Hashes>,
+}
+
+/// A password as the server keeps it: only its hashes go on the drive, or
+/// anywhere.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Hashes {
+    /// For the web page (argon2id).
+    pub web: String,
+    /// For root on the server's own screen (SHA-512 crypt).
+    pub root: String,
+}
+
+/// Whether `password` can be the server's: what its web page and its
+/// console take.
+pub fn check_password(password: &str) -> Result<(), String> {
+    if password.chars().count() < 8 {
+        return Err("The password needs at least 8 characters.".into());
+    }
+    if password.contains(':') || password.chars().any(char::is_control) {
+        return Err("The password cannot have a : in it.".into());
+    }
+    Ok(())
+}
+
+/// The hashes of the server's `password`.
+pub fn hash_password(password: &str) -> Result<Hashes, String> {
+    use argon2::password_hash::{PasswordHasher, SaltString};
+    check_password(password)?;
+    let fail = |e: &dyn std::fmt::Display| format!("the password could not be kept: {e}");
+    let salt = SaltString::encode_b64(&random::<16>()?).map_err(|e| fail(&e))?;
+    let web = argon2::Argon2::default()
+        .hash_password(password.as_bytes(), &salt)
+        .map_err(|e| fail(&e))?
+        .to_string();
+    let rounds = sha_crypt::Sha512Params::new(100_000).map_err(|_| fail(&"rounds"))?;
+    let root = sha_crypt::sha512_simple(password, &rounds).map_err(|_| fail(&"hash"))?;
+    Ok(Hashes { web, root })
 }
 
 /// How far a job is.
@@ -167,7 +207,14 @@ fn contents(
             } else {
                 check_hostname(&job.hostname)?;
                 check_ssh_key(&job.ssh_key)?;
+                let (web, root) = job
+                    .password
+                    .as_ref()
+                    .map(|p| (p.web.clone(), p.root.clone()))
+                    .unwrap_or_default();
                 for (path, value) in [
+                    ("paritas/web-password", &web),
+                    ("users/root", &root),
                     ("hostname", &job.hostname),
                     ("timezone", &job.timezone),
                     ("ssh/authorized_keys", &job.ssh_key),
@@ -442,10 +489,31 @@ mod tests {
         ] {
             assert_eq!(check_hostname(name).is_ok(), ok, "{name}");
         }
+        for (password, ok) in [
+            ("long enough", true),
+            ("short", false),
+            ("has:colon!", false),
+        ] {
+            assert_eq!(check_password(password).is_ok(), ok, "{password}");
+        }
+        let h = hash_password("long enough").unwrap();
+        assert!(h.web.starts_with("$argon2id$") && h.root.starts_with("$6$rounds=100000$"));
+        assert!(sha_crypt::sha512_check("long enough", &h.root).is_ok());
+        assert!(!format!("{h:?}").contains("long enough"));
         let key = format!("ssh-ed25519 {} me", "A".repeat(68));
         assert!(check_ssh_key(&key).is_ok() && check_ssh_key("").is_ok());
         assert!(check_ssh_key("ssh-ed25519").is_err());
         let private = ["-----BEGIN OPENSSH", "PRIVATE", "KEY-----"].join(" ");
         assert!(check_ssh_key(&private).is_err());
+    }
+
+    /// Prints the hashes of `PARITAS_HASH`, for a job written by hand (see
+    /// AGENTS.md).
+    #[test]
+    #[ignore]
+    fn print_hashes() {
+        let password = std::env::var("PARITAS_HASH").unwrap();
+        let hashes = hash_password(&password).unwrap();
+        println!("\n{}", serde_json::to_string(&hashes).unwrap());
     }
 }

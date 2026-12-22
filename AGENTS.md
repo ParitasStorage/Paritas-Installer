@@ -54,6 +54,8 @@ backup from the array at its first start.
   each.
 - Write a whole drive to a file and check it, on Linux:
   `tools/check-image.sh <release.zip>`; then start a virtual machine from it.
+  `PARITAS_HASH=<password> cargo test print_hashes -- --ignored --nocapture`
+  gives the hashes for a job's `password`.
 - Update `DEPENDENCIES.md` with `python3 tools/deps/update-deps.py` after
   any change to `Cargo.toml` or `Cargo.lock`.
 - Never test on a real drive that was not set aside for it.

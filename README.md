@@ -29,9 +29,11 @@ server starts from, on Windows, Linux and macOS. One file, nothing to install.
 
 ## Fresh Install or Recovery Drive
 
-**Fresh Install** is for a new server. You can give it a name, a time zone
-and an SSH key; everything else is set on its web page,
-`https://<name>.local`.
+**Fresh Install** is for a new server. You choose its password, and can give
+it a name, a time zone and an SSH key; everything else is set on its web
+page, `https://<name>.local`, where you log in with that password. It is
+also root's, on the server's own screen. Only its hashes are put on the
+drive, and nobody on your network can choose one before you.
 
 **Recovery Drive** is for a server whose USB drive is lost or failing. The
 array and its files are on the server's disks and are not touched; what was

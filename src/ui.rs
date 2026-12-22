@@ -90,6 +90,8 @@ pub struct App {
     hostname: String,
     timezone: String,
     ssh_key: String,
+    password: String,
+    again: String,
     use_backup: bool,
     backup: Option<PathBuf>,
     settings_error: String,
@@ -131,6 +133,8 @@ impl App {
                 .filter(|z| z.contains('/'))
                 .unwrap_or_default(),
             ssh_key: String::new(),
+            password: String::new(),
+            again: String::new(),
             use_backup: false,
             backup: None,
             settings_error: String::new(),
@@ -260,6 +264,13 @@ impl App {
         let (Some(mode), Some(drive)) = (self.mode, &self.drive) else {
             return Work::Failed("Choose the drive again.".into());
         };
+        let password = match mode {
+            Mode::Fresh => match job::hash_password(&self.password) {
+                Ok(h) => Some(h),
+                Err(e) => return Work::Failed(words(&e)),
+            },
+            Mode::Recovery => None,
+        };
         let job = Job {
             release: zip,
             drive: drive.path.clone(),
@@ -269,6 +280,7 @@ impl App {
             hostname: self.hostname.trim().into(),
             timezone: self.timezone.trim().into(),
             ssh_key: self.ssh_key.trim().into(),
+            password,
         };
         let ctx = ctx.clone();
         match elevate::start(&job, move || ctx.request_repaint()) {
@@ -446,7 +458,7 @@ impl App {
                     _ => vec![
                         "Take it out, plug it into your server, and choose it as the drive to start from (often F2, F11, F12 or Del while the server turns on).".into(),
                         format!(
-                            "Then open https://{}.local on this computer to set the server up. The browser warns about its certificate the first time.",
+                            "Then open https://{}.local on this computer and log in with your password. The browser warns about its certificate the first time.",
                             if self.hostname.trim().is_empty() { "paritas" } else { self.hostname.trim() }
                         ),
                     ],
@@ -470,6 +482,10 @@ impl App {
         if again || closed {
             self.work = None;
             self.drive = None;
+            if !failed {
+                self.password.clear();
+                self.again.clear();
+            }
         }
     }
 
@@ -677,47 +693,42 @@ impl App {
             return self.recovery(ui);
         }
         let mut go = false;
-        let closed = sheet(ui, "Settings to start with", 620.0, 400.0, |ui| {
-            ui.label(
-                RichText::new("All of these can be changed later, on the server's web page.")
-                    .color(MUTED),
-            );
-            ui.add_space(10.0);
-            field(
+        let closed = sheet(ui, "Settings to start with", 620.0, 460.0, |ui| {
+            pair(
                 ui,
-                "Server name",
-                "The server is found at this name.local",
                 |ui| {
-                    TextEdit::singleline(&mut self.hostname)
-                        .hint_text(hint("paritas"))
-                        .desired_width(f32::INFINITY)
-                        .margin(vec2(10.0, 7.0))
-                        .ui_in(ui)
+                    field(ui, "Server name", "Found at this name.local", |ui| {
+                        line(ui, &mut self.hostname, "paritas", false)
+                    });
+                },
+                |ui| {
+                    field(ui, "Time zone", "Such as Europe/London", |ui| {
+                        line(ui, &mut self.timezone, "UTC", false)
+                    });
                 },
             );
-            field(
+            pair(
                 ui,
-                "Time zone",
-                "Such as Europe/London; empty for UTC",
                 |ui| {
-                    TextEdit::singleline(&mut self.timezone)
-                        .hint_text(hint("UTC"))
-                        .desired_width(f32::INFINITY)
-                        .margin(vec2(10.0, 7.0))
-                        .ui_in(ui)
+                    field(ui, "Password", "At least 8 characters", |ui| {
+                        line(ui, &mut self.password, "", true)
+                    });
+                },
+                |ui| {
+                    field(ui, "Password again", "", |ui| {
+                        line(ui, &mut self.again, "", true)
+                    });
                 },
             );
+            let note = "It opens the server's web page, and its own screen as root. Nobody else can \
+                        choose one first. Only its hash goes on the drive.";
+            ui.label(RichText::new(note).size(12.5).color(MUTED));
+            ui.add_space(9.0);
             field(
                 ui,
                 "SSH key",
                 "Optional: a public key that may log in as root from a terminal",
-                |ui| {
-                    TextEdit::singleline(&mut self.ssh_key)
-                        .hint_text(hint("ssh-ed25519 AAAA…"))
-                        .desired_width(f32::INFINITY)
-                        .margin(vec2(10.0, 7.0))
-                        .ui_in(ui)
-                },
+                |ui| line(ui, &mut self.ssh_key, "ssh-ed25519 AAAA…", false),
             );
             error(ui, &self.settings_error);
             footer(ui, |ui| {
@@ -730,6 +741,11 @@ impl App {
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || "/_+-".contains(c));
             self.settings_error = match job::check_hostname(self.hostname.trim())
+                .and_then(|()| job::check_password(&self.password))
+                .and_then(|()| match self.password == self.again {
+                    true => Ok(()),
+                    false => Err("The two passwords differ.".to_string()),
+                })
                 .and_then(|()| job::check_ssh_key(self.ssh_key.trim()))
             {
                 Err(e) => e,
@@ -1034,13 +1050,23 @@ fn hint(text: &str) -> RichText {
     RichText::new(text).color(Color32::from_rgb(0xa5, 0xae, 0xba))
 }
 
-trait UiIn {
-    fn ui_in(self, ui: &mut Ui) -> egui::Response;
+/// Two fields side by side.
+fn pair(ui: &mut Ui, left: impl FnOnce(&mut Ui), right: impl FnOnce(&mut Ui)) {
+    ui.columns(2, |c| {
+        left(&mut c[0]);
+        right(&mut c[1]);
+    });
 }
-impl UiIn for TextEdit<'_> {
-    fn ui_in(self, ui: &mut Ui) -> egui::Response {
-        ui.add(self)
-    }
+
+/// A line to type in; what is typed in a `secret` one is not shown.
+fn line(ui: &mut Ui, text: &mut String, example: &str, secret: bool) -> egui::Response {
+    ui.add(
+        TextEdit::singleline(text)
+            .hint_text(hint(example))
+            .password(secret)
+            .desired_width(f32::INFINITY)
+            .margin(vec2(10.0, 7.0)),
+    )
 }
 
 fn field(ui: &mut Ui, label: &str, note: &str, edit: impl FnOnce(&mut Ui) -> egui::Response) {
@@ -1325,7 +1351,11 @@ mod shots {
                 }
                 a.drive = a.drives.as_ref().ok().map(|d| d[0].clone());
             }),
-            ("6-settings", |a| a.panel = Some(Panel::Settings)),
+            ("6-settings", |a| {
+                a.panel = Some(Panel::Settings);
+                a.password = "a made-up one".into();
+                a.again = a.password.clone();
+            }),
             ("7-recovery", |a| a.mode = Some(Mode::Recovery)),
             ("8-confirm", |a| {
                 a.drive = a.drives.as_ref().ok().map(|d| d[2].clone());
@@ -1365,7 +1395,7 @@ mod shots {
             set(app);
         }
         s.wait += 1;
-        if s.wait == 6 {
+        if s.wait == 60 {
             ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(egui::UserData::default()));
         }
         let shot = ctx.input(|i| {
