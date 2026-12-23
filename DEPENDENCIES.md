@@ -12,7 +12,7 @@ the change; `--check` fails when this file is out of date.
 
 ## Rust crates (paritas-installer)
 
-433 packages from `Cargo.lock`. *Shipped*: *yes* if it is built
+436 packages from `Cargo.lock`. *Shipped*: *yes* if it is built
 into the program that ships (x86_64-unknown-linux-gnu); *build* if it only
 runs while building it (build scripts, code generators); *no* if it
 is for tests or other platforms only.
@@ -52,7 +52,7 @@ is for tests or other platforms only.
 | bit-set | 0.8.0 | crates.io | Apache-2.0 OR MIT | naga | normal | all | yes |
 | bit-vec | 0.8.0 | crates.io | Apache-2.0 OR MIT | bit-set, wgpu-core | normal | all | yes |
 | bitflags | 1.3.2 | crates.io | MIT/Apache-2.0 | core-graphics, core-graphics-types, redox_syscall | normal | all | yes |
-| bitflags | 2.13.2 | crates.io | MIT OR Apache-2.0 | android-activity, calloop, dispatch2, egui, glutin, gpu-alloc, gpu-alloc-types, gpu-descriptor, gpu-descriptor-types, libredox, metal, naga, ndk, objc2-app-kit, objc2-cloud-kit, objc2-core-data, objc2-core-foundation, objc2-core-graphics, objc2-foundation, objc2-io-surface, objc2-metal, objc2-quartz-core, objc2-ui-kit, objc2-user-notifications, png, redox_syscall, rustix, smithay-client-toolkit, spirv, wayland-client, wayland-csd-frame, wayland-protocols, wayland-protocols-experimental, wayland-protocols-misc, wayland-protocols-plasma, wayland-protocols-wlr, wgpu, wgpu-core, wgpu-hal, wgpu-types, winit, xkbcommon-dl | normal | all | yes |
+| bitflags | 2.13.2 | crates.io | MIT OR Apache-2.0 | android-activity, calloop, dispatch2, egui, glutin, gpu-alloc, gpu-alloc-types, gpu-descriptor, gpu-descriptor-types, libredox, metal, naga, ndk, nix, objc2-app-kit, objc2-cloud-kit, objc2-core-data, objc2-core-foundation, objc2-core-graphics, objc2-foundation, objc2-io-surface, objc2-metal, objc2-quartz-core, objc2-ui-kit, objc2-user-notifications, png, redox_syscall, rustix, smithay-client-toolkit, spirv, wayland-client, wayland-csd-frame, wayland-protocols, wayland-protocols-experimental, wayland-protocols-misc, wayland-protocols-plasma, wayland-protocols-wlr, wgpu, wgpu-core, wgpu-hal, wgpu-types, winit, xkbcommon-dl | normal | all | yes |
 | blake2 | 0.10.6 | crates.io | MIT OR Apache-2.0 | argon2 | normal | all | yes |
 | block | 0.1.6 | crates.io | MIT | metal | normal | all | yes |
 | block-buffer | 0.10.4 | crates.io | MIT OR Apache-2.0 | digest | normal | all | yes |
@@ -69,13 +69,14 @@ is for tests or other platforms only.
 | calloop-wayland-source | 0.3.0 | crates.io | MIT | smithay-client-toolkit | normal | all | yes |
 | calloop-wayland-source | 0.4.2 | crates.io | MIT | smithay-client-toolkit | normal | all | yes |
 | cc | 1.15.0 | crates.io | MIT OR Apache-2.0 | android-activity, aws-lc-sys, cmake, iana-time-zone-haiku, ring, wayland-backend | build, normal | all | build |
-| cfg-if | 1.0.5 | crates.io | MIT OR Apache-2.0 | ahash, async-io, async-process, async-signal, crc32fast, filetime, getrandom, half, jni, js-sys, libloading, parking_lot_core, polling, ring, sha2, wasm-bindgen | normal | Unix, all | yes |
-| cfg_aliases | 0.2.2 | crates.io | MIT | glutin, glutin-winit, naga, wgpu, wgpu-core, wgpu-hal, winit | build | all | build |
+| cfg-if | 1.0.5 | crates.io | MIT OR Apache-2.0 | ahash, async-io, async-process, async-signal, crc32fast, filetime, getrandom, half, jni, js-sys, libloading, nix, parking_lot_core, polling, ring, sha2, wasm-bindgen | normal | Unix, all | yes |
+| cfg_aliases | 0.2.2 | crates.io | MIT | glutin, glutin-winit, naga, nix, wgpu, wgpu-core, wgpu-hal, winit | build | all | build |
 | cgl | 0.3.2 | crates.io | MIT / Apache-2.0 | glutin | normal | cfg(any(target_os = "macos")) | yes |
 | clipboard-win | 5.5.0 | crates.io | BSL-1.0 | arboard | normal | Windows | no |
 | cmake | 0.1.58 | crates.io | MIT OR Apache-2.0 | aws-lc-sys | build | all | build |
 | codespan-reporting | 0.11.1 | crates.io | Apache-2.0 | naga | normal | all | yes |
 | concurrent-queue | 2.5.0 | crates.io | Apache-2.0 OR MIT | async-channel, async-executor, async-io, polling, winit | normal | Windows, all, cfg(all(target_family = "wasm", target_feature = "atomics")) | yes |
+| constant_time_eq | 0.6.2 | crates.io | CC0-1.0 OR MIT-0 OR Apache-2.0 | zip | normal | all | yes |
 | core-foundation | 0.9.4 | crates.io | MIT OR Apache-2.0 | core-graphics, core-graphics-types, winit | normal | all, cfg(any(target_os = "ios", target_os = "macos")) | yes |
 | core-foundation-sys | 0.8.7 | crates.io | MIT OR Apache-2.0 | core-foundation, iana-time-zone | normal | all, cfg(target_vendor = "apple") | yes |
 | core-graphics | 0.23.2 | crates.io | MIT OR Apache-2.0 | winit | normal | cfg(target_os = "macos") | yes |
@@ -135,7 +136,7 @@ is for tests or other platforms only.
 | gethostname | 1.1.0 | crates.io | Apache-2.0 | x11rb | normal | all | yes |
 | getrandom | 0.2.17 | crates.io | MIT OR Apache-2.0 | rand_core, ring | normal | all | yes |
 | getrandom | 0.3.4 | crates.io | MIT OR Apache-2.0 | paritas-installer, rand_core | normal | all | yes |
-| getrandom | 0.4.4 | crates.io | MIT OR Apache-2.0 | ahash, jobserver, tempfile | normal | Windows, all, cfg(any(unix, windows, target_os = "wasi")), cfg(target_arch = "wasm32") | yes |
+| getrandom | 0.4.4 | crates.io | MIT OR Apache-2.0 | ahash, jobserver, tempfile, zip | normal | Windows, all, cfg(any(unix, windows, target_os = "wasi")), cfg(not(target_arch = "wasm32")), cfg(target_arch = "wasm32") | yes |
 | gl_generator | 0.14.0 | crates.io | Apache-2.0 | glutin_egl_sys, glutin_glx_sys, glutin_wgl_sys | build | all | build |
 | glow | 0.16.0 | crates.io | MIT OR Apache-2.0 OR Zlib | eframe, egui_glow, wgpu-hal | normal | all | yes |
 | glutin | 0.32.3 | crates.io | Apache-2.0 | eframe, glutin-winit | normal | all, cfg(not(target_arch = "wasm32")) | yes |
@@ -179,7 +180,7 @@ is for tests or other platforms only.
 | js-sys | 0.3.107 | crates.io | MIT OR Apache-2.0 | eframe, getrandom, glow, iana-time-zone, rfd, uuid, wasm-bindgen-futures, web-sys, web-time, wgpu, wgpu-hal, wgpu-types, winit | normal | all, cfg(all(target_arch = "wasm32", not(target_os = "emscripten"))), cfg(all(target_arch = "wasm32", target_os = "unknown")), cfg(all(target_family = "wasm", any(target_os = "unknown", target_os = "none"), target_feature = "atomics")), cfg(all(target_family = "wasm", target_os = "unknown")), cfg(target_arch = "wasm32"), cfg(target_family = "wasm") | yes |
 | khronos-egl | 6.0.0 | crates.io | MIT/Apache-2.0 | wgpu-hal | normal | cfg(not(target_arch = "wasm32")), cfg(target_os = "emscripten") | yes |
 | khronos_api | 3.1.0 | crates.io | Apache-2.0 | gl_generator | normal | all | build |
-| libc | 0.2.192 | crates.io | MIT OR Apache-2.0 | android-activity, android_system_properties, cc, cgl, core-foundation, core-graphics, core-graphics-types, cpufeatures, dispatch2, errno, filetime, getrandom, jobserver, khronos-egl, libredox, malloc_buf, memmap2, objc2-app-kit, objc2-foundation, orbclient, paritas-installer, parking_lot_core, rand, ring, rustix, signal-hook-registry, smithay-client-toolkit, smithay-clipboard, tar, wgpu-hal, winit, x11-dl, x11rb, zbus | normal | Unix, aarch64-linux-android, all, cfg(all(all(target_arch = "aarch64", target_endian = "little"), target_vendor = "apple", any(target_os = "ios", target_os = "macos", target_os = "tvos", target_os = "visionos", target_os = "watchos"))), cfg(all(any(all(target_arch = "aarch64", target_endian = "little"), all(target_arch = "arm", target_endian = "little")), any(target_os = "android", target_os = "linux"))), cfg(all(any(target_os = "linux", target_os = "android"), not(any(all(target_os = "linux", target_env = ""), getrandom_backend = "custom", getrandom_backend = "linux_raw", getrandom_backend = "rdrand", getrandom_backend = "rndr")))), cfg(all(not(rustix_use_libc), not(miri), target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64")))), cfg(all(not(rustix_use_libc), not(miri), target_os = "linux", any(target_endian = "little", target_arch = "s390x"), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64")))), cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64"))))))), cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = "linux", any(target_endian = "little", target_arch = "s390x"), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64"))))))), cfg(all(target_arch = "aarch64", target_os = "linux")), cfg(all(target_arch = "aarch64", target_vendor = "apple")), cfg(all(target_arch = "loongarch64", target_os = "linux")), cfg(all(unix, not(any(target_os = "redox", target_family = "wasm", target_os = "android", target_os = "ios", target_os = "macos")))), cfg(any(target_os = "dragonfly", target_os = "freebsd", target_os = "hurd", target_os = "illumos", target_os = "cygwin", all(target_os = "horizon", target_arch = "arm"))), cfg(any(target_os = "dragonfly", target_os = "freebsd", target_os = "hurd", target_os = "illumos", target_os = "cygwin", target_os = "nuttx", all(target_os = "horizon", target_arch = "arm"))), cfg(any(target_os = "haiku", target_os = "nto", target_os = "aix", target_os = "qnx")), cfg(any(target_os = "haiku", target_os = "redox", target_os = "nto", target_os = "aix")), cfg(any(target_os = "ios", target_os = "visionos", target_os = "watchos", target_os = "tvos")), cfg(any(target_os = "macos", target_os = "ios", target_os = "visionos", target_os = "watchos", target_os = "tvos")), cfg(any(target_os = "macos", target_os = "openbsd", target_os = "vita", target_os = "emscripten")), cfg(any(target_os = "openbsd", target_os = "vita", target_os = "emscripten")), cfg(target_os = "android"), cfg(target_os = "hermit"), cfg(target_os = "netbsd"), cfg(target_os = "redox"), cfg(target_os = "solaris"), cfg(target_os = "vxworks"), cfg(target_os = "wasi") | yes |
+| libc | 0.2.192 | crates.io | MIT OR Apache-2.0 | android-activity, android_system_properties, cc, cgl, core-foundation, core-graphics, core-graphics-types, cpufeatures, dispatch2, errno, filetime, getrandom, jobserver, khronos-egl, libredox, malloc_buf, memmap2, nix, objc2-app-kit, objc2-foundation, orbclient, paritas-installer, parking_lot_core, rand, ring, rustix, signal-hook-registry, smithay-client-toolkit, smithay-clipboard, tar, wgpu-hal, winit, x11-dl, x11rb, zbus, zip | normal | Unix, aarch64-linux-android, all, cfg(all(all(target_arch = "aarch64", target_endian = "little"), target_vendor = "apple", any(target_os = "ios", target_os = "macos", target_os = "tvos", target_os = "visionos", target_os = "watchos"))), cfg(all(any(all(target_arch = "aarch64", target_endian = "little"), all(target_arch = "arm", target_endian = "little")), any(target_os = "android", target_os = "linux"))), cfg(all(any(target_os = "linux", target_os = "android"), not(any(all(target_os = "linux", target_env = ""), getrandom_backend = "custom", getrandom_backend = "linux_raw", getrandom_backend = "rdrand", getrandom_backend = "rndr")))), cfg(all(not(rustix_use_libc), not(miri), target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64")))), cfg(all(not(rustix_use_libc), not(miri), target_os = "linux", any(target_endian = "little", target_arch = "s390x"), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64")))), cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64"))))))), cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = "linux", any(target_endian = "little", target_arch = "s390x"), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64"))))))), cfg(all(target_arch = "aarch64", target_os = "linux")), cfg(all(target_arch = "aarch64", target_vendor = "apple")), cfg(all(target_arch = "loongarch64", target_os = "linux")), cfg(all(unix, not(any(target_os = "redox", target_family = "wasm", target_os = "android", target_os = "ios", target_os = "macos")))), cfg(any(target_os = "dragonfly", target_os = "freebsd", target_os = "hurd", target_os = "illumos", target_os = "cygwin", all(target_os = "horizon", target_arch = "arm"))), cfg(any(target_os = "dragonfly", target_os = "freebsd", target_os = "hurd", target_os = "illumos", target_os = "cygwin", target_os = "nuttx", all(target_os = "horizon", target_arch = "arm"))), cfg(any(target_os = "haiku", target_os = "nto", target_os = "aix", target_os = "qnx")), cfg(any(target_os = "haiku", target_os = "redox", target_os = "nto", target_os = "aix")), cfg(any(target_os = "ios", target_os = "visionos", target_os = "watchos", target_os = "tvos")), cfg(any(target_os = "macos", target_os = "ios", target_os = "visionos", target_os = "watchos", target_os = "tvos")), cfg(any(target_os = "macos", target_os = "openbsd", target_os = "vita", target_os = "emscripten")), cfg(any(target_os = "openbsd", target_os = "vita", target_os = "emscripten")), cfg(target_os = "android"), cfg(target_os = "hermit"), cfg(target_os = "netbsd"), cfg(target_os = "redox"), cfg(target_os = "solaris"), cfg(target_os = "vxworks"), cfg(target_os = "wasi") | yes |
 | libloading | 0.8.9 | crates.io | ISC | ash, dlib, glutin, khronos-egl, wgpu-hal, x11rb | normal | all, cfg(not(target_arch = "wasm32")), cfg(target_os = "emscripten") | yes |
 | libredox | 0.1.25 | crates.io | MIT | orbclient | normal | cfg(target_os = "redox") | yes |
 | linux-raw-sys | 0.12.1 | crates.io | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | rustix | normal | cfg(all(any(target_os = "linux", target_os = "android"), any(rustix_use_libc, miri, not(all(target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64"))))))), cfg(all(not(rustix_use_libc), not(miri), target_os = "linux", any(target_endian = "little", any(target_arch = "s390x", target_arch = "powerpc")), any(target_arch = "arm", all(target_arch = "aarch64", target_pointer_width = "64"), target_arch = "riscv64", all(rustix_use_experimental_asm, target_arch = "powerpc"), all(rustix_use_experimental_asm, target_arch = "powerpc64"), all(rustix_use_experimental_asm, target_arch = "s390x"), all(rustix_use_experimental_asm, target_arch = "mips"), all(rustix_use_experimental_asm, target_arch = "mips32r6"), all(rustix_use_experimental_asm, target_arch = "mips64"), all(rustix_use_experimental_asm, target_arch = "mips64r6"), target_arch = "x86", all(target_arch = "x86_64", target_pointer_width = "64")))) | yes |
@@ -202,6 +203,7 @@ is for tests or other platforms only.
 | ndk-context | 0.1.1 | crates.io | MIT OR Apache-2.0 | android-activity, webbrowser | normal | all, cfg(target_os = "android") | yes |
 | ndk-sys | 0.5.0+25.2.9519653 | crates.io | MIT OR Apache-2.0 | wgpu-hal | normal | cfg(target_os = "android") | yes |
 | ndk-sys | 0.6.0+11769913 | crates.io | MIT OR Apache-2.0 | android-activity, ndk | normal | all | yes |
+| nix | 0.32.0 | crates.io | MIT | zip | normal | cfg(any(target_os = "macos", target_os = "freebsd", target_os = "openbsd", target_os = "netbsd", target_os = "dragonfly")) | yes |
 | nohash-hasher | 0.2.0 | crates.io | Apache-2.0 OR MIT | egui, epaint | normal | all | yes |
 | num-conv | 0.2.2 | crates.io | MIT OR Apache-2.0 | time, time-macros | normal | all | yes |
 | num-traits | 0.2.19 | crates.io | MIT OR Apache-2.0 | image, moxcms, ordered-float | normal | all | yes |
@@ -256,13 +258,13 @@ is for tests or other platforms only.
 | powerfmt | 0.2.1 | crates.io | MIT OR Apache-2.0 | time | normal | all | yes |
 | ppv-lite86 | 0.2.21 | crates.io | MIT OR Apache-2.0 | rand_chacha | normal | all | yes |
 | proc-macro-crate | 3.5.0 | crates.io | MIT OR Apache-2.0 | num_enum_derive, zbus_macros, zvariant_derive | normal | all | yes |
-| proc-macro2 | 1.0.107 | crates.io | MIT OR Apache-2.0 | async-recursion, async-trait, bytemuck_derive, displaydoc, enumflags2_derive, foreign-types-macros, futures-macro, jni-macros, num_enum_derive, pin-project-internal, quote, serde_derive, serde_repr, strum_macros, syn, synstructure, thiserror-impl, tracing-attributes, wasm-bindgen-macro-support, wayland-scanner, windows-implement, windows-interface, yoke-derive, zbus_macros, zerocopy-derive, zerofrom-derive, zerovec-derive, zvariant_derive, zvariant_utils | normal | all | yes |
+| proc-macro2 | 1.0.107 | crates.io | MIT OR Apache-2.0 | async-recursion, async-trait, bytemuck_derive, displaydoc, enumflags2_derive, foreign-types-macros, futures-macro, jni-macros, num_enum_derive, pin-project-internal, quote, serde_derive, serde_repr, strum_macros, syn, synstructure, thiserror-impl, tracing-attributes, wasm-bindgen-macro-support, wayland-scanner, windows-implement, windows-interface, yoke-derive, zbus_macros, zerocopy-derive, zerofrom-derive, zeroize_derive, zerovec-derive, zvariant_derive, zvariant_utils | normal | all | yes |
 | profiling | 1.0.18 | crates.io | MIT OR Apache-2.0 | eframe, egui, egui-wgpu, egui-winit, egui_glow, epaint, wgpu, wgpu-core, wgpu-hal | normal | all | yes |
 | pxfm | 0.2.2 | crates.io | BSD-3-Clause OR Apache-2.0 | moxcms | normal | all | yes |
 | quick-error | 2.0.1 | crates.io | MIT/Apache-2.0 | tiff | normal | all | yes |
 | quick-xml | 0.41.0 | crates.io | MIT | wayland-scanner | normal | all | yes |
 | quick-xml | 0.42.0 | crates.io | MIT | plist | normal | all | yes |
-| quote | 1.0.47 | crates.io | MIT OR Apache-2.0 | async-recursion, async-trait, bytemuck_derive, displaydoc, enumflags2_derive, foreign-types-macros, futures-macro, jni-macros, jni-sys-macros, num_enum_derive, pin-project-internal, serde_derive, serde_repr, strum_macros, syn, synstructure, thiserror-impl, tracing-attributes, wasm-bindgen-macro, wasm-bindgen-macro-support, wayland-scanner, windows-implement, windows-interface, yoke-derive, zbus_macros, zerocopy-derive, zerofrom-derive, zerovec-derive, zvariant_derive, zvariant_utils | normal | all | yes |
+| quote | 1.0.47 | crates.io | MIT OR Apache-2.0 | async-recursion, async-trait, bytemuck_derive, displaydoc, enumflags2_derive, foreign-types-macros, futures-macro, jni-macros, jni-sys-macros, num_enum_derive, pin-project-internal, serde_derive, serde_repr, strum_macros, syn, synstructure, thiserror-impl, tracing-attributes, wasm-bindgen-macro, wasm-bindgen-macro-support, wayland-scanner, windows-implement, windows-interface, yoke-derive, zbus_macros, zerocopy-derive, zerofrom-derive, zeroize_derive, zerovec-derive, zvariant_derive, zvariant_utils | normal | all | yes |
 | r-efi | 5.3.0 | crates.io | MIT OR Apache-2.0 OR LGPL-2.1-or-later | getrandom | normal | cfg(all(target_os = "uefi", getrandom_backend = "efi_rng")) | yes |
 | r-efi | 7.2.0 | crates.io | MIT OR Apache-2.0 OR LGPL-2.1-or-later | getrandom | normal | cfg(all(target_os = "uefi", getrandom_backend = "efi_rng")) | yes |
 | rand | 0.8.8 | crates.io | MIT OR Apache-2.0 | sha-crypt | normal | all | yes |
@@ -286,7 +288,7 @@ is for tests or other platforms only.
 | rustls | 0.23.49 | crates.io | Apache-2.0 OR ISC OR MIT | ureq | normal | all | yes |
 | rustls-pki-types | 1.16.0 | crates.io | MIT OR Apache-2.0 | rustls, rustls-webpki, ureq, webpki-roots | normal | all | yes |
 | rustls-webpki | 0.103.17 | crates.io | ISC | rustls | normal | all | yes |
-| rustversion | 1.0.23 | crates.io | MIT OR Apache-2.0 | num_enum, strum_macros, wasm-bindgen | build, normal | all | yes |
+| rustversion | 1.0.23 | crates.io | MIT OR Apache-2.0 | constant_time_eq, num_enum, strum_macros, wasm-bindgen | build, normal | all | yes |
 | scoped-tls | 1.0.1 | crates.io | MIT/Apache-2.0 | wayland-backend | normal | all | yes |
 | scopeguard | 1.2.0 | crates.io | MIT OR Apache-2.0 | lock_api | normal | all | yes |
 | semver | 1.0.28 | crates.io | MIT OR Apache-2.0 | rustc_version | normal | all | build |
@@ -316,7 +318,7 @@ is for tests or other platforms only.
 | strum | 0.26.3 | crates.io | MIT | naga | normal | all | yes |
 | strum_macros | 0.26.4 | crates.io | MIT | strum | normal | all | yes |
 | subtle | 2.6.1 | crates.io | BSD-3-Clause | digest, password-hash, rustls, sha-crypt | normal | all | yes |
-| syn | 2.0.119 | crates.io | MIT OR Apache-2.0 | enumflags2_derive, jni-sys-macros, num_enum_derive, strum_macros, thiserror-impl, windows-implement, windows-interface, zerocopy-derive | normal | all | yes |
+| syn | 2.0.119 | crates.io | MIT OR Apache-2.0 | enumflags2_derive, jni-sys-macros, num_enum_derive, strum_macros, thiserror-impl, windows-implement, windows-interface, zerocopy-derive, zeroize_derive | normal | all | yes |
 | syn | 3.0.10 | crates.io | MIT OR Apache-2.0 | async-recursion, async-trait, bytemuck_derive, displaydoc, foreign-types-macros, futures-macro, jni-macros, pin-project-internal, serde_derive, serde_repr, synstructure, thiserror-impl, tracing-attributes, wasm-bindgen-macro-support, yoke-derive, zbus_macros, zerofrom-derive, zerovec-derive, zvariant_derive, zvariant_utils | normal | all | yes |
 | synstructure | 0.14.0 | crates.io | MIT | yoke-derive, zerofrom-derive | normal | all | yes |
 | tar | 0.4.47 | crates.io | MIT OR Apache-2.0 | paritas-installer | normal | all | yes |
@@ -342,7 +344,7 @@ is for tests or other platforms only.
 | tracing-core | 0.1.37 | crates.io | MIT | tracing | normal | all | yes |
 | ttf-parser | 0.25.1 | crates.io | MIT OR Apache-2.0 | owned_ttf_parser | normal | all | yes |
 | type-map | 0.5.1 | crates.io | MIT/Apache-2.0 | egui-wgpu | normal | all | yes |
-| typed-path | 0.12.4 | crates.io | MIT OR Apache-2.0 | zip | normal | all | yes |
+| typed-path | 0.13.0 | crates.io | MIT OR Apache-2.0 | zip | normal | all | yes |
 | typenum | 1.20.1 | crates.io | MIT OR Apache-2.0 | crypto-common, generic-array | normal | all | yes |
 | uds_windows | 1.2.1 | crates.io | MIT | zbus | normal | Windows | no |
 | unicode-ident | 1.0.27 | crates.io | (MIT OR Apache-2.0) AND Unicode-3.0 | proc-macro2, syn, wasm-bindgen-shared | normal | all | yes |
@@ -404,7 +406,7 @@ is for tests or other platforms only.
 | windows-result | 0.4.1 | crates.io | MIT OR Apache-2.0 | windows-core | normal | all | yes |
 | windows-strings | 0.1.0 | crates.io | MIT OR Apache-2.0 | windows-core | normal | all | no |
 | windows-strings | 0.5.1 | crates.io | MIT OR Apache-2.0 | windows-core | normal | all | yes |
-| windows-sys | 0.101.0 | crates.io | MIT OR Apache-2.0 | async-io, async-signal, polling | normal | Windows | no |
+| windows-sys | 0.101.0 | crates.io | MIT OR Apache-2.0 | async-io, async-signal, polling, zip | normal | Windows | no |
 | windows-sys | 0.52.0 | crates.io | MIT OR Apache-2.0 | glutin, glutin_egl_sys, ring, winit | normal | Windows, cfg(all(all(target_arch = "aarch64", target_endian = "little"), target_os = "windows")), cfg(target_os = "windows") | yes |
 | windows-sys | 0.59.0 | crates.io | MIT OR Apache-2.0 | eframe, paritas-installer, rfd, rustix | normal | Windows, cfg(any(target_os = "windows")), cfg(target_os = "windows") | yes |
 | windows-sys | 0.61.2 | crates.io | MIT OR Apache-2.0 | arboard, errno, rustix, tempfile, uds_windows, winapi-util, zbus | normal | Windows | no |
@@ -439,11 +441,12 @@ is for tests or other platforms only.
 | zerocopy-derive | 0.8.66 | crates.io | BSD-2-Clause OR Apache-2.0 OR MIT | zerocopy | normal | all, cfg(any()) | yes |
 | zerofrom | 0.1.8 | crates.io | Unicode-3.0 | icu_collections, icu_provider, yoke, zerotrie, zerovec | normal | all | yes |
 | zerofrom-derive | 0.1.8 | crates.io | Unicode-3.0 | zerofrom | normal | all | yes |
-| zeroize | 1.9.2 | crates.io | Apache-2.0 OR MIT | aws-lc-rs, rustls, rustls-pki-types | normal | all | yes |
+| zeroize | 1.9.2 | crates.io | Apache-2.0 OR MIT | aws-lc-rs, rustls, rustls-pki-types, zip | normal | all | yes |
+| zeroize_derive | 1.5.0 | crates.io | Apache-2.0 OR MIT | zeroize | normal | all | yes |
 | zerotrie | 0.2.5 | crates.io | Unicode-3.0 | icu_properties, icu_provider | normal | all | yes |
 | zerovec | 0.11.9 | crates.io | Unicode-3.0 | icu_collections, icu_locale_core, icu_normalizer, icu_properties, icu_provider, potential_utf, tinystr | normal | all | yes |
 | zerovec-derive | 0.11.7 | crates.io | Unicode-3.0 | zerovec | normal | all | yes |
-| zip | 7.4.0 | crates.io | MIT | paritas-installer | normal | all | yes |
+| zip | 9.10.1 | crates.io | MIT | paritas-installer | normal | all | yes |
 | zlib-rs | 0.6.10 | crates.io | Zlib | flate2 | normal | all | yes |
 | zmij | 1.0.23 | crates.io | MIT | serde_json | normal | all | yes |
 | zopfli | 0.8.4 | crates.io | Apache-2.0 | zip | normal | all | yes |
@@ -458,7 +461,7 @@ is for tests or other platforms only.
 `(*)` marks a crate whose own dependencies are shown above already.
 
 ```text
-paritas-installer v0.1.0
+paritas-installer v0.1.0-rc.1
 |-- argon2 v0.5.3
 |   |-- base64ct v1.8.3
 |   |-- blake2 v0.10.6
@@ -1129,16 +1132,20 @@ paritas-installer v0.1.0
 |   |   |   |   |   `-- cc v1.15.0 (*)
 |   |   |   |   `-- dunce v1.0.5
 |   |   |   `-- zeroize v1.9.2
+|   |   |       `-- zeroize_derive v1.5.0 (proc-macro)
+|   |   |           |-- proc-macro2 v1.0.107 (*)
+|   |   |           |-- quote v1.0.47 (*)
+|   |   |           `-- syn v2.0.119 (*)
 |   |   |-- log v0.4.35
 |   |   |-- once_cell v1.21.4
 |   |   |-- rustls-pki-types v1.16.0
-|   |   |   `-- zeroize v1.9.2
+|   |   |   `-- zeroize v1.9.2 (*)
 |   |   |-- rustls-webpki v0.103.17
 |   |   |   |-- aws-lc-rs v1.20.0 (*)
 |   |   |   |-- rustls-pki-types v1.16.0 (*)
 |   |   |   `-- untrusted v0.9.0
 |   |   |-- subtle v2.6.1
-|   |   `-- zeroize v1.9.2
+|   |   `-- zeroize v1.9.2 (*)
 |   |-- rustls-pki-types v1.16.0 (*)
 |   |-- ureq-proto v0.7.2
 |   |   |-- base64 v0.23.1
@@ -1150,14 +1157,20 @@ paritas-installer v0.1.0
 |   |-- utf8-zero v0.8.1
 |   `-- webpki-roots v1.0.12
 |       `-- rustls-pki-types v1.16.0 (*)
-`-- zip v7.4.0
+`-- zip v9.10.1
+    |-- constant_time_eq v0.6.2
+    |   [build-dependencies]
+    |   `-- rustversion v1.0.23 (proc-macro)
     |-- crc32fast v1.5.6 (*)
     |-- flate2 v1.1.11 (*)
+    |-- getrandom v0.4.4 (*)
     |-- indexmap v2.15.0
     |   |-- equivalent v1.0.3
     |   `-- hashbrown v0.17.2
+    |-- libc v0.2.192
     |-- memchr v2.8.4
-    |-- typed-path v0.12.4
+    |-- typed-path v0.13.0
+    |-- zeroize v1.9.2 (*)
     `-- zopfli v0.8.4
         |-- bumpalo v3.20.4
         |-- crc32fast v1.5.6 (*)

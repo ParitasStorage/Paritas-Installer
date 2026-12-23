@@ -1,6 +1,6 @@
 [package]
 name = "paritas-installer"
-version = "0.1.0"
+version = "0.1.0-rc.1"
 description = "Makes a bootable USB drive for Paritas OS"
 edition = "2024"
 license = "GPL-3.0-only"
@@ -21,7 +21,7 @@ sha-crypt = "0.5"
 sha2 = "0.10"
 tar = { version = "0.4", default-features = false }
 ureq = { version = "3", default-features = false, features = ["rustls"] }
-zip = { version = "7.3.0", default-features = false, features = ["deflate"] }
+zip = { version = "9.0.5", default-features = false, features = ["deflate"] }
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

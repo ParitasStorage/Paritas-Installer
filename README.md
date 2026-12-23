@@ -71,6 +71,6 @@ on the drive is the server's settings, and they come back one of two ways:
 ## Building it
 
 With [Rust](https://rustup.rs): `cargo run --release`. See
-[AGENTS.md](AGENTS.md) for how it is laid out and tested.
+[CONTRIBUTING.md](CONTRIBUTING.md), and [AGENTS.md](AGENTS.md) for how it is laid out and tested.
 
 [GPL-3.0](LICENSE)

@@ -201,7 +201,8 @@ fn read(f: fs::File) -> Result<Opened, String> {
         if e.is_dir() {
             continue;
         }
-        let Some((top, path)) = e.name().split_once('/') else {
+        let name = e.name().map_err(|e| e.to_string())?;
+        let Some((top, path)) = name.split_once('/') else {
             continue;
         };
         if !top.starts_with("paritas-") || !on_drive(path) {
