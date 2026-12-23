@@ -8,6 +8,11 @@
 Makes the USB drive a [Paritas OS](https://github.com/ParitasStorage/ParitasOS)
 server starts from, on Windows, Linux and macOS. One file, nothing to install.
 
+> **New to Paritas?** Start at
+> **[ParitasOS](https://github.com/ParitasStorage/ParitasOS#getting-started)**,
+> the main project: what it is, what it needs, and what to do once the drive
+> is made. This repository is only the program that makes the drive.
+
 ![The window: type, version and USB drive, then Next](docs/window.png)
 
 ## Getting started
