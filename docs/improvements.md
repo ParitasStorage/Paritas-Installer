@@ -35,8 +35,9 @@ CI*, *No update of a drive that keeps its settings*.
   its file system was clean and every file matched the signed list. Not
   tried: a real drive on Linux and macOS, cancelling half way, a drive with
   a file open on it, and a memory card.
-- **The release workflow has not run** (added 2026-12-21): the programs it
-  packs, the macOS app among them, were not downloaded and started.
+- **The released programs have not been started** (the release workflow ran
+  2026-12-23, for v0.1.0-rc.1): their checksums match and the macOS app is whole, but
+  nobody has opened the files as they are downloaded, on any of the three systems.
 - **It needs ParitasOS to be public**, which it will be with 0.9.9. It reads that repository's releases
   without a token; until then only *Use a File…* works, and the list says
   that no versions are published.
