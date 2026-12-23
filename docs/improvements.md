@@ -10,9 +10,9 @@ and [Paritas](https://github.com/ParitasStorage/Paritas/blob/main/docs/improveme
 
 First pass 2026-12-21.
 
-It is published with Paritas OS 1.0.0, when the repositories become public.
+It is published with Paritas OS 0.9.9, the beta of 1.0.0, when the repositories become public.
 
-**Before 1.0.0:** *Microsoft Defender quarantined a test build*, *A real
+**Before 0.9.9:** *Microsoft Defender quarantined a test build*, *A real
 drive was written on Windows only*, then *The release workflow has not run*.
 
 **Soon after:** *The programs are not signed*, *A drive is not checked in
@@ -37,7 +37,7 @@ CI*, *No update of a drive that keeps its settings*.
   a file open on it, and a memory card.
 - **The release workflow has not run** (added 2026-12-21): the programs it
   packs, the macOS app among them, were not downloaded and started.
-- **It needs ParitasOS to be public**, which it will be with 1.0.0. It reads that repository's releases
+- **It needs ParitasOS to be public**, which it will be with 0.9.9. It reads that repository's releases
   without a token; until then only *Use a File…* works, and the list says
   that no versions are published.
 - **The programs are not signed.** Windows (SmartScreen) and macOS
