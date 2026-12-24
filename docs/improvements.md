@@ -8,15 +8,20 @@ and [Paritas](https://github.com/ParitasStorage/Paritas/blob/main/docs/improveme
 
 ## Priorities
 
-First pass 2026-12-21.
+Ranked again 2026-12-23, with the lists of the system it installs: the order of all three is in
+[the roadmap](https://github.com/ParitasStorage/ParitasOS/blob/main/docs/roadmap.md).
 
 It is published with Paritas OS 0.9.9, the beta of 1.0.0, when the repositories become public.
 
-**Before 0.9.9:** *Microsoft Defender quarantined a test build*, *A real
-drive was written on Windows only*, then *The release workflow has not run*.
+**Before 0.9.9:** *It does not look for its own updates* (an old one that others have cannot be told
+later), and *The released programs have not been started*.
 
-**Soon after:** *The programs are not signed*, *A drive is not checked in
-CI*, *No update of a drive that keeps its settings*.
+**On the day:** *It needs ParitasOS to be public*, and *Microsoft Defender quarantined a test build*, if it
+happens again.
+
+**For 1.0.0:** *A real drive was written on Windows only*, then *The programs are not signed*.
+
+**After that:** *A drive is not checked in CI*, *No update of a drive that keeps its settings*.
 
 ## Entries
 
@@ -51,7 +56,8 @@ CI*, *No update of a drive that keeps its settings*.
 - **No update of a drive that keeps its settings.** Only `paritas-usb
   update`, on Linux, does that, for a server that no longer starts.
 - **It does not look for its own updates**, so an old one goes on being
-  used. The window could say that there is a newer one.
+  used, also if it writes drives that newer servers do not start from. The window could say that
+  there is a newer one: it reads the list of Paritas OS's releases anyway.
 - **x86-64 only on Windows and Linux.** Windows on ARM runs it emulated;
   Linux on ARM does not run it.
 - **English only**, and the time zone is typed rather than chosen.
