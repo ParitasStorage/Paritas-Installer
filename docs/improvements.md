@@ -11,12 +11,11 @@ and [Paritas](https://github.com/ParitasStorage/Paritas/blob/main/docs/improveme
 Ranked again 2026-12-23, with the lists of the system it installs: the order of all three is in
 [the roadmap](https://github.com/ParitasStorage/ParitasOS/blob/main/docs/roadmap.md).
 
-It is published with Paritas OS 0.9.9, the beta of 1.0.0, when the repositories become public.
+The repositories are public since 2026-12-24; 0.9.9 is the beta of 1.0.0.
 
-**Before 0.9.9:** *It does not look for its own updates* (an old one that others have cannot be told
-later), and *The released programs have not been started*.
+**Before 0.9.9:** *The released programs have not been started*.
 
-**On the day:** *It needs ParitasOS to be public*, and *Microsoft Defender quarantined a test build*, if it
+**On the day:** *Microsoft Defender quarantined a test build*, if it
 happens again.
 
 **For 1.0.0:** *A real drive was written on Windows only*, then *The programs are not signed*.
@@ -43,9 +42,6 @@ happens again.
 - **The released programs have not been started** (the release workflow ran
   2026-12-23, for v0.1.0-rc.1): their checksums match and the macOS app is whole, but
   nobody has opened the files as they are downloaded, on any of the three systems.
-- **It needs ParitasOS to be public**, which it will be with 0.9.9. It reads that repository's releases
-  without a token; until then only *Use a File…* works, and the list says
-  that no versions are published.
 - **The programs are not signed.** Windows (SmartScreen) and macOS
   (Gatekeeper) warn before the first start, and the README has to say how
   to go on. A code-signing certificate and an Apple developer account cost
@@ -55,9 +51,8 @@ happens again.
   could write an image and check it.
 - **No update of a drive that keeps its settings.** Only `paritas-usb
   update`, on Linux, does that, for a server that no longer starts.
-- **It does not look for its own updates**, so an old one goes on being
-  used, also if it writes drives that newer servers do not start from. The window could say that
-  there is a newer one: it reads the list of Paritas OS's releases anyway.
+- **It tells of a newer version, and does not get it** (2026-12-24): a line in the window leads to
+  the page to download it from. It cannot say that a version is too old to write a certain Paritas.
 - **x86-64 only on Windows and Linux.** Windows on ARM runs it emulated;
   Linux on ARM does not run it.
 - **English only**, and the time zone is typed rather than chosen.

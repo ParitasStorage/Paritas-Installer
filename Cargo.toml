@@ -1,6 +1,6 @@
 [package]
 name = "paritas-installer"
-version = "0.1.0-rc.1"
+version = "0.1.0-rc.2"
 description = "Makes a bootable USB drive for Paritas OS"
 edition = "2024"
 license = "GPL-3.0-only"

@@ -461,7 +461,7 @@ is for tests or other platforms only.
 `(*)` marks a crate whose own dependencies are shown above already.
 
 ```text
-paritas-installer v0.1.0-rc.1
+paritas-installer v0.1.0-rc.2
 |-- argon2 v0.5.3
 |   |-- base64ct v1.8.3
 |   |-- blake2 v0.10.6

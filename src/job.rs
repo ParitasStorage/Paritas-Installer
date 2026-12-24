@@ -9,8 +9,8 @@ use std::path::{Path, PathBuf};
 
 /// The file system's name, which the system finds its drive by.
 const LABEL: &str = "PARITAS";
-/// The smallest drive taken: one sold as 16 GB.
-pub const LEAST: u64 = 14 << 30;
+/// The smallest drive taken: one sold as 8 GB.
+pub const LEAST: u64 = 7 << 30;
 const CHUNK: usize = 1 << 20;
 /// The largest backup of the settings.
 const MOST_BACKUP: u64 = 256 << 20;
@@ -281,7 +281,7 @@ pub fn run(
         return Err("another drive is in its place: choose it again".into());
     }
     if bytes < LEAST {
-        return Err("the drive is too small: use one of 16 GB or more".into());
+        return Err("the drive is too small: use one of 8 GB or more".into());
     }
     let mut release = release::open(&job.release)?;
     let now = std::time::SystemTime::now()

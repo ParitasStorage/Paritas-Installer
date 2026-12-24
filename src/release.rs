@@ -10,6 +10,9 @@ use std::path::{Path, PathBuf};
 
 /// Where the releases are listed.
 const RELEASES: &str = "https://api.github.com/repos/ParitasStorage/ParitasOS/releases";
+/// Where this program's own releases are listed, and the page with them.
+const OWN: &str = "https://api.github.com/repos/ParitasStorage/Paritas-Installer/releases";
+pub const OWN_PAGE: &str = "https://github.com/ParitasStorage/Paritas-Installer/releases";
 /// The key releases are signed with.
 const KEY: &str = "RWQdm1G5RHInNtI/2Rzq1VoGtmrdlPywdb0uHx87amgCFqLsOlVHGc6h";
 /// Another key taken by a test build only (see AGENTS.md).
@@ -74,6 +77,60 @@ fn parse(json: &[u8]) -> Result<Vec<Release>, String> {
             })
         })
         .collect())
+}
+
+/// A version, to compare: its three numbers, then whether it is a finished
+/// one, then a test version's name and number (`rc`, 1).
+type Order = ([u64; 3], bool, String, u64);
+
+fn order(version: &str) -> Option<Order> {
+    let (numbers, test) = version.split_once('-').unwrap_or((version, ""));
+    let mut n = numbers.split('.').map(|p| p.parse::<u64>().ok());
+    let three = [n.next()??, n.next()??, n.next()??];
+    if n.next().is_some() {
+        return None;
+    }
+    let (name, number) = test.rsplit_once('.').unwrap_or((test, "0"));
+    Some((three, test.is_empty(), name.into(), number.parse().ok()?))
+}
+
+/// The newest version in the list `json` of this program's releases, if it
+/// is newer than `own`. A test version is told of only to who uses one, or a
+/// version before 1.0.0, when all are.
+fn newer(json: &[u8], own: &str) -> Option<String> {
+    #[derive(Deserialize)]
+    struct Item {
+        tag_name: String,
+        #[serde(default)]
+        prerelease: bool,
+        #[serde(default)]
+        draft: bool,
+        #[serde(default)]
+        assets: Vec<serde::de::IgnoredAny>,
+    }
+    let mine = order(own)?;
+    let tests = !mine.1 || mine.0[0] == 0;
+    let items: Vec<Item> = serde_json::from_slice(json).ok()?;
+    items
+        .iter()
+        .filter(|i| !i.draft && !i.assets.is_empty() && (tests || !i.prerelease))
+        .filter_map(|i| i.tag_name.strip_prefix('v'))
+        .filter_map(|v| Some((order(v)?, v)))
+        .max()
+        .filter(|(o, _)| *o > mine)
+        .map(|(_, v)| v.to_string())
+}
+
+/// The version of this program that is newer than this one, if there is one
+/// and it can be told: no reason to trouble anyone if not.
+pub fn newer_installer() -> Option<String> {
+    let mut r = agent()
+        .get(OWN)
+        .header("Accept", "application/vnd.github+json")
+        .call()
+        .ok()?;
+    let body = r.body_mut().with_config().limit(8 << 20).read_to_vec();
+    newer(&body.ok()?, env!("CARGO_PKG_VERSION"))
 }
 
 fn agent() -> ureq::Agent {
@@ -325,6 +382,47 @@ mod tests {
         );
         assert!(r[0].test);
         assert!(parse(b"{}").is_err());
+    }
+
+    #[test]
+    fn newer_versions_of_this_program() {
+        let list = |items: &[(&str, bool, bool)]| {
+            let items: Vec<String> = items
+                .iter()
+                .map(|(tag, test, asset)| {
+                    let assets = if *asset { r#"[{"name":"x"}]"# } else { "[]" };
+                    format!(r#"{{"tag_name":"{tag}","prerelease":{test},"assets":{assets}}}"#)
+                })
+                .collect();
+            format!("[{}]", items.join(",")).into_bytes()
+        };
+        let some = |v: &str| Some(v.to_string());
+        let l = list(&[
+            ("v0.2.0", true, true),
+            ("v0.10.0", true, true),
+            ("v0.9.0", true, true),
+            ("v0.11.0", true, false),
+            ("nightly", false, true),
+        ]);
+        assert_eq!(
+            newer(&l, "0.1.0-rc.1"),
+            some("0.10.0"),
+            "the newest that has files"
+        );
+        assert_eq!(
+            newer(&l, "0.10.0-rc.3"),
+            some("0.10.0"),
+            "a finished one after its tests"
+        );
+        assert_eq!(newer(&l, "0.10.0"), None);
+        assert_eq!(newer(&l, "1.0.0"), None);
+        let l = list(&[("v1.1.0-rc.10", true, true), ("v1.0.1", false, true)]);
+        assert_eq!(newer(&l, "1.0.0"), some("1.0.1"), "no test version unasked");
+        assert_eq!(newer(&l, "1.1.0-rc.9"), some("1.1.0-rc.10"));
+        assert_eq!(newer(b"what", "0.1.0"), None);
+        for bad in ["", "1", "1.2", "1.2.3.4", "a.b.c", "1.2.3-rc.x"] {
+            assert_eq!(order(bad), None, "{bad}");
+        }
     }
 
     #[test]

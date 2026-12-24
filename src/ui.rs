@@ -82,6 +82,9 @@ pub struct App {
     /// Whether development versions are listed too.
     development: bool,
     listing: Option<Later<Vec<Release>>>,
+    /// A newer version of this program, once it is known of.
+    newer: Option<String>,
+    asking: Receiver<Option<String>>,
     drives: Result<Vec<Info>, String>,
     looking: Later<Vec<Info>>,
     checking: Option<Receiver<Result<Version, String>>>,
@@ -111,6 +114,16 @@ fn look_for_drives(ctx: egui::Context) -> Later<Vec<Info>> {
     news
 }
 
+/// Asks once whether there is a newer version of this program.
+fn look_for_newer(ctx: egui::Context) -> Receiver<Option<String>> {
+    let (tell, news) = channel();
+    std::thread::spawn(move || {
+        let _ = tell.send(release::newer_installer());
+        ctx.request_repaint();
+    });
+    news
+}
+
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>) -> App {
         style(&cc.egui_ctx);
@@ -123,6 +136,8 @@ impl App {
             releases: None,
             development: false,
             listing: None,
+            newer: None,
+            asking: look_for_newer(cc.egui_ctx.clone()),
             drives: Ok(Vec::new()),
             looking: look_for_drives(cc.egui_ctx.clone()),
             checking: None,
@@ -164,6 +179,9 @@ impl App {
             if self.version.is_none() {
                 self.version = self.newest();
             }
+        }
+        if let Ok(newer) = self.asking.try_recv() {
+            self.newer = newer;
         }
         while let Ok(found) = self.looking.try_recv() {
             self.drives = found;
@@ -374,6 +392,23 @@ impl App {
             FontId::proportional(11.5),
             PALE.gamma_multiply(0.6),
         );
+        if let Some(v) = &self.newer {
+            let text = format!("Version {v} of this program is available: get it");
+            let at = Rect::from_min_size(
+                pos2(area.left() + 14.0, area.bottom() - 36.0),
+                vec2(430.0, 24.0),
+            );
+            let link = RichText::new(text).size(13.0).color(Color32::WHITE);
+            let link = egui::Label::new(link.underline()).sense(egui::Sense::click());
+            let mut place = ui.new_child(egui::UiBuilder::new().max_rect(at));
+            let r = place
+                .add(link)
+                .on_hover_cursor(egui::CursorIcon::PointingHand)
+                .on_hover_text(release::OWN_PAGE);
+            if r.clicked() {
+                ui.ctx().open_url(egui::OpenUrl::new_tab(release::OWN_PAGE));
+            }
+        }
     }
 
     // ----- Under way, and its end -----
@@ -658,7 +693,7 @@ impl App {
                         ui.add_space(70.0);
                         ui.vertical_centered(|ui| {
                             ui.label(
-                                RichText::new("Plug in a USB drive of 16 GB or more").size(17.0),
+                                RichText::new("Plug in a USB drive of 8 GB or more").size(17.0),
                             );
                             ui.add_space(4.0);
                             ui.label(RichText::new("It shows here by itself.").color(MUTED));
@@ -672,7 +707,7 @@ impl App {
                                 text += &format!(" · {}", d.places.join(", "));
                             }
                             if small {
-                                text += " · Too small: 16 GB or more is needed";
+                                text += " · Too small: 8 GB or more is needed";
                             }
                             let tag = (d.bytes > LARGE).then_some("Large");
                             let chosen = self.drive.as_ref() == Some(d);
@@ -1414,20 +1449,27 @@ mod shots {
         };
         let sticks = vec![
             stick("Kingston DataTraveler", 62_000_000_000, "E:\\"),
-            stick("Generic Flash Disk", 8_000_000_000, "F:\\"),
+            stick("Generic Flash Disk", 4_000_000_000, "F:\\"),
             stick("Acme Portable", 2_000_000_000_000, "G:\\"),
         ];
         app.drives = Ok(sticks.clone());
         app.looking = channel().1;
         app.listing = None;
+        app.asking = channel().1;
         app.releases = Some(Ok(vec![
-            release("0.2.0-rc.1", true),
-            release("0.1.0", false),
+            release("0.9.9-rc.1", true),
+            release("0.7.0", false),
         ]));
         #[allow(clippy::type_complexity)]
         let all: [(&str, fn(&mut App)); 12] = [
-            ("1-start", |a| a.version = None),
-            ("2-type", |a| a.panel = Some(Panel::Kind)),
+            ("1-start", |a| {
+                a.version = None;
+                a.newer = Some("0.2.0".into());
+            }),
+            ("2-type", |a| {
+                a.newer = None;
+                a.panel = Some(Panel::Kind);
+            }),
             ("3-version", |a| {
                 a.mode = Some(Mode::Fresh);
                 a.panel = Some(Panel::Version);
