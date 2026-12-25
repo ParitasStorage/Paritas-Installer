@@ -32,8 +32,8 @@ server starts from, on Windows, Linux and macOS. One file, nothing to install.
    - *macOS* refuses: open **System Settings › Privacy & Security** and
      choose **Open Anyway**.
    - *Linux*: unpack it and run `./paritas-installer`.
-3. **Choose** what the drive is for, the version, and a USB drive of 8 GB or more (16 GB with
-   version 0.1.0-rc.1 of this program). Everything on the drive is erased.
+3. **Choose** what the drive is for, the version, and a USB drive of 8 GB or more.
+   Everything on the drive is erased.
 
    **Until Paritas OS 1.0.0, tick *Show development versions*** in the list of versions: every
    release before it is a test version, and is not listed otherwise. Later, the newest finished one
