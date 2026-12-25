@@ -11,14 +11,13 @@ and [Paritas](https://github.com/ParitasStorage/Paritas/blob/main/docs/improveme
 Ranked again 2026-12-23, with the lists of the system it installs: the order of all three is in
 [the roadmap](https://github.com/ParitasStorage/ParitasOS/blob/main/docs/roadmap.md).
 
-The repositories are public since 2026-12-24; 0.9.9 is the beta of 1.0.0.
+The repositories are public since 2026-12-24; Paritas OS 0.9.9, the beta of 1.0.0, is out since
+2026-12-25.
 
-**Before 0.9.9:** *The released programs have not been started*.
+**For 1.0.0:** *The released programs were started on Windows only*, *A real drive was written on Windows
+only*, then *The programs are not signed*.
 
-**On the day:** *Microsoft Defender quarantined a test build*, if it
-happens again.
-
-**For 1.0.0:** *A real drive was written on Windows only*, then *The programs are not signed*.
+**Should it happen again:** *Microsoft Defender quarantined a test build*.
 
 **After that:** *A drive is not checked in CI*, *No update of a drive that keeps its settings*.
 
@@ -30,18 +29,19 @@ happens again.
   itself (no registry entries, tasks or services); which of its actions was
   taken for that is not known. It was a `shots` build, unsigned, which
   worked the window by itself; a build as released wrote the same drive
-  the same day without a detection. That is one run on one computer, so
-  watch the first release candidate, and sign the program (*The programs are
-  not signed*). Never tell people to turn their antivirus off.
+  the same day without a detection, and v0.1.0-rc.2, started as it is downloaded, had none either. That
+  is one computer, so watch what testers say, report the public file to Microsoft if it happens
+  again, and sign the program (*The programs are not signed*). Never tell people to turn their antivirus off.
 - **A real drive was written on Windows only** (2026-12-22): a 32 GB USB
   stick, with the administrator's prompt, taken from Explorer, written and
   read back in under four minutes; then read on Linux, where
   its file system was clean and every file matched the signed list. Not
   tried: a real drive on Linux and macOS, cancelling half way, a drive with
   a file open on it, and a memory card.
-- **The released programs have not been started** (the release workflow ran
-  2026-12-23, for v0.1.0-rc.1): their checksums match and the macOS app is whole, but
-  nobody has opened the files as they are downloaded, on any of the three systems.
+- **The released programs were started on Windows only** (v0.1.0-rc.2, as it is downloaded): Windows
+  Defender did not complain, and the development versions are listed once the box is ticked. Nobody
+  has opened the files on macOS or Linux; those of v0.1.0-rc.1 had the right checksums, and its macOS app was
+  whole.
 - **The programs are not signed.** Windows (SmartScreen) and macOS
   (Gatekeeper) warn before the first start, and the README has to say how
   to go on. A code-signing certificate and an Apple developer account cost
