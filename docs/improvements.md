@@ -12,7 +12,7 @@ Ranked again 2026-12-23, with the lists of the system it installs: the order of 
 [the roadmap](https://github.com/ParitasStorage/ParitasOS/blob/main/docs/roadmap.md).
 
 The repositories are public since 2026-12-24; Paritas OS 0.9.9, the beta of 1.0.0, is out since
-2026-12-25.
+2026-12-25, and 0.9.10 since 2026-12-26.
 
 **For 1.0.0:** *The released programs were started on Windows only*, *A real drive was written on Windows
 only*, then *The programs are not signed*.
