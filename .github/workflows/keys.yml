@@ -1,0 +1,27 @@
+# Compares the release keys this program takes with those of Paritas' updater:
+# with every change, and every week, as the updater's change in a repository of
+# their own.
+name: Release keys
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/release-key.pub", "tools/check-keys.sh", ".github/workflows/keys.yml"]
+  pull_request:
+    paths: ["src/release-key.pub", "tools/check-keys.sh"]
+  schedule:
+    - cron: "37 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keys:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash tools/check-keys.sh

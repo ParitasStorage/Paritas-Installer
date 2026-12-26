@@ -12,11 +12,13 @@ program that makes a bootable USB drive for
   `src/gpt.rs` and `src/fat.rs`: its partition table and file system, made
   here rather than by each system's tools, so that they are the same
   everywhere.
-- `src/release.rs`: the releases on GitHub, and checking their signature.
+- `src/release.rs`: the releases on GitHub, and checking their signature
+  with the keys in `src/release-key.pub`.
 - `src/drives.rs`: finding and opening drives, the only part that differs
   between Windows, Linux and macOS.
 - `.github/workflows/`: `ci.yml` checks every change on all three,
-  `release.yml` builds and publishes a version tag.
+  `release.yml` builds and publishes a version tag, and `keys.yml` compares
+  the release keys with the updater's.
 
 What the drive must hold is Paritas OS' (`docs/os.md` there): the label
 `PARITAS`, `EFI/` and `paritas/` from the release, and `config/`. An empty
@@ -31,7 +33,8 @@ backup from the array at its first start.
   drives.
 - **Commit as the project's GitHub noreply identity.** The pre-commit hooks
   scan for personal information: never bypass them or edit their allowlist.
-- Only the release key's **public** half is here.
+- Only the release keys' **public** halves are here. Tests make keys of their
+  own when they run.
 
 ## Rules
 
@@ -41,6 +44,10 @@ backup from the array at its first start.
 - Nothing is written that is not signed by the project. A test build may
   also take a test key (`PARITAS_TEST_RELEASE_KEY` when it is compiled);
   never release one.
+- `src/release-key.pub` has the same keys as `crates/paritasd/release-key.pub`
+  in [Paritas](https://github.com/ParitasStorage/Paritas), the updater's:
+  change both, that one first (`tools/check-keys.sh` compares them). When and
+  how is in ParitasOS, `docs/os.md`, "The release keys".
 - The helper runs as an administrator: it takes nothing from the window but
   the job, and keeps to that drive.
 - Keep it one file with nothing to install.

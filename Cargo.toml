@@ -42,6 +42,11 @@ windows-sys = { version = "0.59", features = [
   "Win32_UI_WindowsAndMessaging",
 ] }
 
+[dev-dependencies]
+# The tests sign with keys of their own. Both are in the program already, for TLS.
+aws-lc-rs = { version = "1", default-features = false, features = ["aws-lc-sys"] }
+base64 = "0.23"
+
 [features]
 # Pictures of every step (see AGENTS.md).
 shots = []

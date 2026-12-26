@@ -1,5 +1,5 @@
 //! Paritas OS releases: listed and downloaded from GitHub, and checked
-//! against the project's release key before anything is written.
+//! against the project's release keys before anything is written.
 
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -13,8 +13,14 @@ const RELEASES: &str = "https://api.github.com/repos/ParitasStorage/ParitasOS/re
 /// Where this program's own releases are listed, and the page with them.
 const OWN: &str = "https://api.github.com/repos/ParitasStorage/Paritas-Installer/releases";
 pub const OWN_PAGE: &str = "https://github.com/ParitasStorage/Paritas-Installer/releases";
-/// The key releases are signed with.
-const KEY: &str = "RWQdm1G5RHInNtI/2Rzq1VoGtmrdlPywdb0uHx87amgCFqLsOlVHGc6h";
+/// The public keys releases are signed with, as minisign writes them: one or
+/// more, in any order, each line after its `untrusted comment:`. A release
+/// signed with any of them is taken. The file is the one Paritas' updater has
+/// (`crates/paritasd/release-key.pub` there): change both, or one of the two
+/// refuses what the other takes. `tools/check-keys.sh` compares them. What to
+/// do when a key is added, lost or leaked is in ParitasOS, `docs/os.md`, "The
+/// release keys".
+const KEYS: &str = include_str!("release-key.pub");
 /// Another key taken by a test build only (see AGENTS.md).
 const TEST_KEY: Option<&str> = option_env!("PARITAS_TEST_RELEASE_KEY");
 /// The largest release.
@@ -222,10 +228,22 @@ pub struct Opened {
     pub entries: Vec<Entry>,
 }
 
-fn verify(sums: &[u8], signature: &str) -> Result<(), String> {
+/// The keys in `file`, without their comments.
+fn keys(file: &str) -> impl Iterator<Item = &str> {
+    file.lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with("untrusted comment:"))
+}
+
+/// Checks the signature of `sums`, made with any of `keys`.
+fn verify<'a>(
+    sums: &[u8],
+    signature: &str,
+    mut keys: impl Iterator<Item = &'a str>,
+) -> Result<(), String> {
     let bad = "it is not signed by the Paritas project";
     let signature = minisign_verify::Signature::decode(signature).map_err(|_| bad)?;
-    let good = [Some(KEY), TEST_KEY].into_iter().flatten().any(|k| {
+    let good = keys.any(|k| {
         minisign_verify::PublicKey::from_base64(k)
             .is_ok_and(|k| k.verify(sums, &signature, true).is_ok())
     });
@@ -277,7 +295,7 @@ fn read(f: fs::File) -> Result<Opened, String> {
     let sums = small(&mut zip, &found, SUMS)?;
     let signature = String::from_utf8(small(&mut zip, &found, SIGNATURE)?)
         .map_err(|_| "its signature cannot be read")?;
-    verify(&sums, &signature)?;
+    verify(&sums, &signature, keys(KEYS).chain(TEST_KEY))?;
     let sums = String::from_utf8(sums).map_err(|_| "its list of files cannot be read")?;
     for line in sums.lines().filter(|l| !l.trim().is_empty()) {
         let (hash, path) = line.split_once(' ').ok_or("its list of files is damaged")?;
@@ -439,6 +457,81 @@ mod tests {
         }
         let t = zip::DateTime::from_date_and_time(2026, 12, 21, 10, 0, 0).unwrap();
         assert_eq!(seconds(t), 1_797_847_200);
+    }
+
+    /// A minisign key pair, made anew by each test that wants one.
+    struct Key {
+        id: [u8; 8],
+        pair: aws_lc_rs::signature::Ed25519KeyPair,
+    }
+
+    fn b64(bytes: &[u8]) -> String {
+        use base64::Engine;
+        base64::engine::general_purpose::STANDARD.encode(bytes)
+    }
+
+    impl Key {
+        fn new(id: [u8; 8]) -> Self {
+            let random = aws_lc_rs::rand::SystemRandom::new();
+            let made = aws_lc_rs::signature::Ed25519KeyPair::generate_pkcs8(&random).unwrap();
+            let pair = aws_lc_rs::signature::Ed25519KeyPair::from_pkcs8(made.as_ref()).unwrap();
+            Self { id, pair }
+        }
+
+        /// The public key's file: its comment and its line.
+        fn public(&self) -> String {
+            use aws_lc_rs::signature::KeyPair;
+            let key = [b"Ed", &self.id[..], self.pair.public_key().as_ref()].concat();
+            format!("untrusted comment: minisign public key\n{}\n", b64(&key))
+        }
+
+        /// A signature over `data`, as `minisign -l` makes it.
+        fn sign(&self, data: &[u8]) -> String {
+            let sig = self.pair.sign(data);
+            let first = [b"Ed", &self.id[..], sig.as_ref()].concat();
+            let global = self.pair.sign(&[sig.as_ref(), b"x"].concat());
+            format!(
+                "untrusted comment: signature\n{}\ntrusted comment: x\n{}\n",
+                b64(&first),
+                b64(global.as_ref())
+            )
+        }
+    }
+
+    /// With a second key, a release signed with either is taken: should one be
+    /// lost, the other still signs.
+    #[test]
+    fn any_of_several_keys() {
+        let (first, second, third) = (Key::new([1; 8]), Key::new([2; 8]), Key::new([3; 8]));
+        let both = first.public() + &second.public();
+        let turned = second.public() + &first.public();
+        for list in [&both, &turned, &both.replace('\n', "\r\n\r\n")] {
+            for key in [&first, &second] {
+                verify(b"hello", &key.sign(b"hello"), keys(list)).unwrap();
+                assert!(verify(b"hellO", &key.sign(b"hello"), keys(list)).is_err());
+            }
+            assert!(verify(b"hello", &third.sign(b"hello"), keys(list)).is_err());
+            // One that says it is the second key.
+            let other = Key::new([2; 8]).sign(b"hello");
+            assert!(verify(b"hello", &other, keys(list)).is_err());
+        }
+        // The first one dropped, and a third added.
+        let later = second.public() + &third.public();
+        verify(b"hello", &second.sign(b"hello"), keys(&later)).unwrap();
+        verify(b"hello", &third.sign(b"hello"), keys(&later)).unwrap();
+        assert!(verify(b"hello", &first.sign(b"hello"), keys(&later)).is_err());
+    }
+
+    /// Every key built in can be used: a line that is not a key would be
+    /// passed over without a word, and be missed on the day it is needed.
+    #[test]
+    fn the_keys_built_in() {
+        let list: Vec<&str> = keys(KEYS).collect();
+        assert!(!list.is_empty());
+        for (i, k) in list.iter().enumerate() {
+            assert!(minisign_verify::PublicKey::from_base64(k).is_ok(), "{k}");
+            assert!(!list[..i].contains(k), "{k} is there twice");
+        }
     }
 
     /// A zip that is not signed, or not by the project, is refused.

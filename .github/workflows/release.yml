@@ -44,6 +44,9 @@ jobs:
           mkdir -p dist
       - run: rustup toolchain install stable --profile minimal && rustup default stable
       - run: cargo test --locked
+      - name: The updater's release keys
+        if: runner.os == 'Linux'
+        run: bash tools/check-keys.sh
       - name: Linux
         if: runner.os == 'Linux'
         run: |

@@ -45,9 +45,9 @@ is for tests or other platforms only.
 | async-trait | 0.1.92 | crates.io | MIT OR Apache-2.0 | zbus | normal | all | yes |
 | atomic-waker | 1.1.2 | crates.io | Apache-2.0 OR MIT | async-signal, piper, winit | normal | Windows, all, cfg(all(target_family = "wasm", target_feature = "atomics")) | yes |
 | autocfg | 1.5.2 | crates.io | Apache-2.0 OR MIT | async-io, memoffset, num-traits | build | all | build |
-| aws-lc-rs | 1.20.0 | crates.io | ISC AND (Apache-2.0 OR ISC) | rustls, rustls-webpki | normal | all | yes |
+| aws-lc-rs | 1.20.0 | crates.io | ISC AND (Apache-2.0 OR ISC) | paritas-installer, rustls, rustls-webpki | dev, normal | all | yes |
 | aws-lc-sys | 0.48.0 | crates.io | ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0) | aws-lc-rs | normal | all | yes |
-| base64 | 0.23.1 | crates.io | MIT OR Apache-2.0 | plist, ureq, ureq-proto | normal | all | yes |
+| base64 | 0.23.1 | crates.io | MIT OR Apache-2.0 | paritas-installer, plist, ureq, ureq-proto | dev, normal | all | yes |
 | base64ct | 1.8.3 | crates.io | Apache-2.0 OR MIT | argon2, password-hash, sha-crypt | normal | all | yes |
 | bit-set | 0.8.0 | crates.io | Apache-2.0 OR MIT | naga | normal | all | yes |
 | bit-vec | 0.8.0 | crates.io | Apache-2.0 OR MIT | bit-set, wgpu-core | normal | all | yes |
