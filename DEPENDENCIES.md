@@ -433,8 +433,8 @@ is for tests or other platforms only.
 | xml-rs | 0.8.29 | crates.io | MIT | gl_generator | normal | all | build |
 | yoke | 0.8.4 | crates.io | Unicode-3.0 | icu_collections, icu_provider, zerotrie, zerovec | normal | all | yes |
 | yoke-derive | 0.8.4 | crates.io | Unicode-3.0 | yoke | normal | all | yes |
-| zbus | 5.19.0 | crates.io | MIT | ashpd | normal | all | yes |
-| zbus_macros | 5.19.0 | crates.io | MIT | zbus | normal | all | yes |
+| zbus | 5.19.1 | crates.io | MIT | ashpd | normal | all | yes |
+| zbus_macros | 5.19.1 | crates.io | MIT | zbus | normal | all | yes |
 | zbus_names | 4.3.5 | crates.io | MIT | zbus, zbus_macros | normal | all | yes |
 | zcheapstr | 1.4.0 | crates.io | MIT | zvariant | normal | all | yes |
 | zerocopy | 0.8.66 | crates.io | BSD-2-Clause OR Apache-2.0 OR MIT | ahash, half, ppv-lite86 | normal | all | yes |
@@ -461,7 +461,7 @@ is for tests or other platforms only.
 `(*)` marks a crate whose own dependencies are shown above already.
 
 ```text
-paritas-installer v0.1.0-rc.2
+paritas-installer v0.1.0-rc.3
 |-- argon2 v0.5.3
 |   |-- base64ct v1.8.3
 |   |-- blake2 v0.10.6
@@ -964,7 +964,7 @@ paritas-installer v0.1.0-rc.2
 |   |   |-- wayland-backend v0.3.17 (*)
 |   |   |-- wayland-client v0.31.15 (*)
 |   |   |-- wayland-protocols v0.32.13 (*)
-|   |   `-- zbus v5.19.0
+|   |   `-- zbus v5.19.1
 |   |       |-- async-broadcast v0.7.2
 |   |       |   |-- event-listener v5.4.2 (*)
 |   |       |   |-- event-listener-strategy v0.5.4 (*)
@@ -1024,7 +1024,7 @@ paritas-installer v0.1.0-rc.2
 |   |       |-- uuid v1.29.3
 |   |       |   `-- serde_core v1.0.230
 |   |       |-- winnow v1.0.5
-|   |       |-- zbus_macros v5.19.0 (proc-macro)
+|   |       |-- zbus_macros v5.19.1 (proc-macro)
 |   |       |   |-- proc-macro-crate v3.5.0
 |   |       |   |   `-- toml_edit v0.25.22+spec-1.1.0
 |   |       |   |       |-- indexmap v2.15.0
