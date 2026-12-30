@@ -12,7 +12,7 @@ Ranked again 2026-12-23, with the lists of the system it installs: the order of 
 [the roadmap](https://github.com/ParitasStorage/ParitasOS/blob/main/docs/roadmap.md).
 
 The repositories are public since 2026-12-24; Paritas OS 0.9.9, the beta of 1.0.0, is out since
-2026-12-25, and 0.9.11 since 2026-12-27.
+2026-12-25, and 0.9.13 since 2026-12-30.
 
 **For 1.0.0:** *The released programs were started on Windows only*, *A real drive was written on Windows
 only*, then *The programs are not signed*.
@@ -38,7 +38,7 @@ only*, then *The programs are not signed*.
   its file system was clean and every file matched the signed list. Not
   tried: a real drive on Linux and macOS, cancelling half way, a drive with
   a file open on it, and a memory card.
-- **The released programs were started on Windows only** (v0.1.0-rc.2, as it is downloaded): Windows
+- **The released programs were started on Windows only** (v0.1.0-rc.2, as it is downloaded; v0.1.0-rc.3 not yet): Windows
   Defender did not complain, and the development versions are listed once the box is ticked. Nobody
   has opened the files on macOS or Linux; those of v0.1.0-rc.1 had the right checksums, and its macOS app was
   whole.
